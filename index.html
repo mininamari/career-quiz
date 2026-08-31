@@ -335,6 +335,16 @@
     text-wrap: balance;
     color: var(--indigo);
   }
+  .result-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 714;
+    object-fit: cover;
+    border-radius: 18px;
+    margin: 0 0 16px;
+  }
+  .result-image[hidden] { display: none; }
   .result-copy {
     font-size: 0.95rem;
     line-height: 1.55;
@@ -462,6 +472,7 @@
       <div class="result-badge" id="resultBadge"></div>
       <div class="result-kicker" id="resultKicker"></div>
       <h2 class="result-title display" id="resultTitle"></h2>
+      <img class="result-image" id="resultImage" src="assets/explorer.jpeg" alt="" hidden>
       <p class="result-copy" id="resultCopy"></p>
       <p class="result-lead" id="resultLead"></p>
       <div class="career-grid" id="careerGrid"></div>
@@ -483,8 +494,9 @@
    * Region / signup-link config.
    * One URL today; to localize later, add a key matching a LANG code below
    * (e.g. es: "https://...") — REGION_LINKS.default is the fallback.
-   * ------------------------------------------------------------------- */
+  * ------------------------------------------------------------------- */
   var REGION_LINKS = {
+    tr: "https://novakidschool.org/4x28iKq",
     default: "https://www.novakidschool.com/"
   };
   function linkFor(langCode) {
@@ -513,8 +525,8 @@
         kicker: "Your child's result",
         careersLead: "Your child might enjoy careers in fields like:",
         pitchIntro: "Start learning English with Novakid! Tap the button below to book a free trial lesson!",
-        ctaMain: "Tap the button to try for free!",
-        ctaSub: "Book a free trial session",
+        ctaMain: "Book a free trial lesson",
+        ctaSub: "with Novakid — for free",
         retake: "Retake the quiz"
       },
       questions: [
@@ -631,6 +643,143 @@
       }
     },
 
+    tr: {
+      name: "Türkçe",
+      brand: "Novakid",
+      header: { cta: "Deneme seansına katıl" },
+      intro: {
+        kicker: "Novakid Kariyer Testi",
+        title: "Çocuğunuza hangi meslek uygun?",
+        copy2: "💛 Sadece 6 soruyu yanıtlayın ve çocuğunuzun halihazırda hangi yetenekleri sergilediğini ve bunların gelecekteki mesleği hakkında neler ortaya koyduğunu öğrenin!",
+        start: "Teste başla"
+      },
+      quiz: {
+        questionLabel: "Soru",
+        of: "/",
+        back: "← Geri"
+      },
+      result: {
+        kicker: "Çocuğunuzun değerlendirme sonucu",
+        careersLead: "Şu alanlardaki meslekler ona çok uygun olacaktır:",
+        pitchIntro: "Çocuğunuza İngilizce öğrenme fırsatını ne kadar erken verirseniz, gelecekte o kadar çok fırsatı olur. Novakid ile ücretsiz bir ders deneyin ve çocuğunuzun hayallerini yüksek sesle anlatmasını izleyin. Ücretsiz deneme dersine kaydolmak için butona tıklayın!",
+        ctaMain: "Ücretsiz bir seansa kaydol",
+        ctaSub: "Novakid ile ücretsiz",
+        retake: "Testi tekrarla"
+      },
+      questions: [
+        {
+          text: "Çocuğunuz boş zamanlarında ne yapar?",
+          options: [
+            { l: "A", e: "🎨", t: "Çizim yapar, şarkı söyler, dans eder veya el işleri yapar." },
+            { l: "B", e: "🔬", t: "Deneyler yapar, bol bol soru sorar ve dünyanın nasıl işlediğini öğrenmeyi sever." },
+            { l: "C", e: "🧩", t: "Yapı setlerini birleştirir ve karmaşık bulmacaları çözer." },
+            { l: "D", e: "💬", t: "Diğer çocuklarla etkileşime girer, kolayca yeni arkadaşlar edinir ve hikaye anlatmayı sever." },
+            { l: "E", e: "⭐", t: "Yeni oyunlar icat eder, çılgın fikirler üretir ve liderlik etmeyi sever." },
+            { l: "F", e: "❤️", t: "Hayvanlara bakar, daha küçük çocuklara yardım eder veya başkaları için endişelenir." }
+          ]
+        },
+        {
+          text: "Çocuğunuz zor problemleri en çok nasıl çözer?",
+          options: [
+            { l: "A", e: "🎨", t: "Alışılmadık çözümler bulur." },
+            { l: "B", e: "🔬", t: "Araştırır ve çok soru sorar." },
+            { l: "C", e: "🧩", t: "Birkaç seçeneği dener ve hangisinin işe yaradığını görür." },
+            { l: "D", e: "💬", t: "Çözümü birlikte tartışmak ister." },
+            { l: "E", e: "⭐", t: "Kendi eylem planını oluşturur." },
+            { l: "F", e: "❤️", t: "Herkesi memnun edecek bir çözüm arar." }
+          ]
+        },
+        {
+          text: "Parkta yürüyüş yaptığınızı hayal edin. Çocuğunuzun büyük olasılıkla ilk söyleyeceği şey nedir?",
+          options: [
+            { l: "A", e: "🎨", t: "“Hadi bir oyun uyduralım! Mesela, orman kaşifleri olalım!”" },
+            { l: "B", e: "🔬", t: "“Bu ağaç niye böyle?”" },
+            { l: "C", e: "🧩", t: "“Acaba o kadar yükseğe tırmanabilir miyim?”" },
+            { l: "D", e: "💬", t: "“Bak, bir oyun parkı! Şu çocukla tanışmak istiyorum!”" },
+            { l: "E", e: "⭐", t: "“Önce oyun parkına gidelim, sonra da ördekleri besleyelim!”" },
+            { l: "F", e: "❤️", t: "“Bak, bebek ağlıyor… Belki yardıma ihtiyacı vardır?”" }
+          ]
+        },
+        {
+          text: "Bir seyahate çıkarsanız, çocuğunuz...",
+          options: [
+            { l: "A", e: "🎨", t: "Güzel yerlerin fotoğraflarını çekecek ve sadece 3 günlük olan seyahatin sonunda binlerce fotoğraf çekmiş olacaktır." },
+            { l: "B", e: "🔬", t: "Şehrin ne zaman kurulduğunu ve neyle ünlü olduğunu öğrenmek isteyecektir." },
+            { l: "C", e: "🧩", t: "Sıra dışı binalara ve mimariye ilgi duyacaktır." },
+            { l: "D", e: "💬", t: "İlk günden itibaren 5 yeni arkadaş edinecektir." },
+            { l: "E", e: "⭐", t: "Seyahatin her günü için ayrıntılı bir etkinlik planı hazırlayacaktır." },
+            { l: "F", e: "❤️", t: "Kimsenin bir şey unutmadığından emin olacaktır!" }
+          ]
+        },
+        {
+          text: "Çocuğunuz en çok ne izlemeyi sever?",
+          options: [
+            { l: "A", e: "🎨", t: "Çizgi filmler." },
+            { l: "B", e: "🔬", t: "Eğitici videolar." },
+            { l: "C", e: "🧩", t: "İnşaat, makineler veya yapı taşları/bloklar ile ilgili videolar." },
+            { l: "D", e: "💬", t: "Çocuklara yönelik röportajlar, skeçler ve sohbet programları." },
+            { l: "E", e: "⭐", t: "Spor müsabakaları ve takım oyunları." },
+            { l: "F", e: "❤️", t: "Hayvanlar ve doğa ile ilgili videolar." }
+          ]
+        },
+        {
+          text: "Çocuğunuzu en sık nasıl görüyorsunuz?",
+          options: [
+            { l: "A", e: "🎨", t: "Hayalperest ve fantezi kuran biri olarak." },
+            { l: "B", e: "🔬", t: "Meraklı bir kaşif olarak." },
+            { l: "C", e: "🧩", t: "Bir mucit olarak." },
+            { l: "D", e: "💬", t: "Sosyalleşmeyi seven biri olarak." },
+            { l: "E", e: "⭐", t: "İlham veren ve lider bir kişi olarak." },
+            { l: "F", e: "❤️", t: "Nazik bir yardımsever olarak." }
+          ]
+        }
+      ],
+      results: {
+        A: {
+          emoji: "🎨",
+          title: "Yaratıcı",
+          copy: "Görünüşe göre çocuğunuz hayal kurmayı, yeni şeyler oluşturmayı ve fikirlerini yaratıcılık yoluyla ifade etmeyi çok seviyor!",
+          careers: ["🎭 Oyunculuk", "🎨 Tasarım", "📸 Fotoğrafçılık", "🎬 Animasyon", "🎵 Müzik", "✍️ Yazarlık"],
+          pitch: "Yaratıcılık gerektiren birçok meslek uluslararası bir nitelik kazanmıştır! İngilizce, çocuğunuzun dünyanın en iyi uzmanlarından bir şeyler öğrenmesine, uluslararası yarışmalara katılmasına ve yaratıcı projelerini dünyaya sunmasına yardımcı olacaktır."
+        },
+        B: {
+          emoji: "🔬",
+          title: "Kaşif",
+          copy: "Çocuğunuz cevapları aramayı çok seviyor ve zor görevlerden korkmuyor. Soru sormayı ve dünyanın nasıl işlediğini anlamayı çok seviyor!",
+          careers: ["🧬 Tıp", "🧪 Kimya", "🌍 Ekoloji", "🚀 Uzay Bilimi", "💻 Programlama", "🔬 Bilim"],
+          pitch: "Bilimsel keşiflerin, araştırma makalelerinin, uluslararası olimpiyatların ve eğitim programlarının çoğu İngilizce olarak yayınlanıyor! Çocuğunuz bu dili ne kadar erken öğrenmeye başlarsa, gelecekte önünde o kadar çok fırsat açılacaktır."
+        },
+        C: {
+          emoji: "🧩",
+          title: "İnşaatçı",
+          copy: "Çocuğunuz yaratıcı çözümler bulmayı seviyor ve nesnelerin nasıl çalıştığını anlamaktan keyif alıyor. Sabırlı, dikkatli biri ve karmaşık zorluklardan korkmuyor!",
+          careers: ["🏗 Mimarlık", "⚙️ Mühendislik", "🤖 Robotik", "💻 Oyun Geliştirme", "🚗 Otomotiv", "✈️ Havacılık"],
+          pitch: "Günümüzün modern teknolojileri uluslararası ekipler tarafından geliştirilmektedir. İngilizce, çocuğunuzun yeni gelişmeleri takip etmesine, en iyi araçları kullanmasına ve dünyanın herhangi bir ülkesinde kariyer yapmasına yardımcı olacaktır!"
+        },
+        D: {
+          emoji: "💬",
+          title: "İletişimci",
+          copy: "Çocuğunuz kolayca iletişim kurup arkadaş ediniyorsa, yeni yerleri seviyor ve diğer ülkelere ilgi duyuyorsa, bu meslekler hoşuna gidebilir.",
+          careers: ["🎤 Gazetecilik", "👩‍🏫 Öğretmenlik", "🎙 Televizyon", "🌍 Turizm", "🤝 Diplomasi", "📚 Çevirmenlik"],
+          pitch: "Bu meslekler için İngilizce vazgeçilmez bir araçtır! Dünyanın her yerinden insanlarla iletişim kurmanıza, seyahat etmenize, uluslararası şirketlerde kariyer yapmanıza ve her ülkede kendinizi güvende hissetmenize yardımcı olur."
+        },
+        E: {
+          emoji: "⭐",
+          title: "Lider",
+          copy: "Çocuğunuz inisiyatif almayı, başkalarına ilham vermeyi ve etkinlikler düzenlemeyi seviyor!",
+          careers: ["💼 Girişimcilik", "📈 Yönetim", "🏛 Kamu Yönetimi", "🎯 Üretim", "⚽ Spor Yönetimi", "🌍 Uluslararası Ticaret"],
+          pitch: "Bu alanlardaki liderler uluslararası bir ortamda çalışır – müzakere eder, projeler başlatır ve farklı ülkelerden insanlarla İngilizce iletişim kurar!"
+        },
+        F: {
+          emoji: "❤️",
+          title: "Yardımsever",
+          copy: "Çocuğunuz başkalarının duygularına çok ama çok duyarlıdır. Başkalarına nasıl destek olacağını ve onlarla nasıl ilgileneceğini bilir; yardım etmeyi içtenlikle ister ve sever.",
+          careers: ["👩‍⚕️ Tıp", "🐾 Veterinerlik", "🧠 Psikoloji", "👩‍🏫 Eğitim", "🌿 Ekoloji", "❤️ Yardım kuruluşları"],
+          pitch: "Günümüzde insanlara ve hayvanlara yardım etmek, genellikle farklı ülkelerden uzmanları bir araya getiriyor. İngilizce, uluslararası deneyimlere, yeni araştırmalara, eğitime ve ortak projelere erişim imkanı sunar!"
+        }
+      }
+    },
+
     ru: {
       name: "Русский",
       brand: "Novakid",
@@ -650,8 +799,8 @@
         kicker: "Результат вашего ребёнка",
         careersLead: "Ему подойдут профессии в таких сферах, как:",
         pitchIntro: "Начните изучать английский в Novakid! Нажимайте на кнопку, чтобы записаться на бесплатный пробный урок!",
-        ctaMain: "Нажми кнопку, чтобы испытать на себе!",
-        ctaSub: "Записаться на бесплатное занятие",
+        ctaMain: "Записаться на бесплатный урок",
+        ctaSub: "в Novakid — бесплатно",
         retake: "Пройти квиз ещё раз"
       },
       questions: [
@@ -783,8 +932,24 @@
   var state = {
     lang: detectLang(),
     qIndex: 0,
-    answers: [] // answers[i] = letter
+    answers: [], // answers[i] = letter
+    optionOrders: [] // one stable shuffled letter order per question
   };
+
+  function createOptionOrders(total) {
+    var orders = [];
+    for (var qIndex = 0; qIndex < total; qIndex++) {
+      var order = LETTERS.slice();
+      for (var i = order.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = order[i];
+        order[i] = order[j];
+        order[j] = tmp;
+      }
+      orders.push(order);
+    }
+    return orders;
+  }
 
   // ---- Language switcher ----
   var langSwitch = document.getElementById("langSwitch");
@@ -856,7 +1021,9 @@
 
     var selected = state.answers[state.qIndex];
 
-    q.options.forEach(function (opt) {
+    var order = state.optionOrders[state.qIndex] || LETTERS;
+    order.forEach(function (letter) {
+      var opt = q.options.find(function (item) { return item.l === letter; });
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option" + (selected === opt.l ? " selected" : "");
@@ -899,6 +1066,9 @@
     document.getElementById("resultBadge").textContent = r.emoji;
     document.getElementById("resultKicker").textContent = d.result.kicker;
     document.getElementById("resultTitle").textContent = r.title;
+    var resultImage = document.getElementById("resultImage");
+    resultImage.hidden = winner !== "B";
+    resultImage.alt = winner === "B" ? r.title : "";
     document.getElementById("resultCopy").textContent = r.copy;
     document.getElementById("resultLead").textContent = d.result.careersLead;
 
@@ -926,6 +1096,8 @@
 
   document.getElementById("startBtn").addEventListener("click", function () {
     state.qIndex = 0;
+    state.answers = [];
+    state.optionOrders = createOptionOrders(t().questions.length);
     showScreen("screenQuiz");
     renderQuestion();
   });
@@ -940,6 +1112,7 @@
   document.getElementById("retakeBtn").addEventListener("click", function () {
     state.qIndex = 0;
     state.answers = [];
+    state.optionOrders = [];
     showScreen("screenIntro");
     window.scrollTo(0, 0);
   });
