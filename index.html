@@ -309,17 +309,6 @@
   }
   .ghost-btn:hover { color: var(--purple); }
 
-  .result-badge {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
-    background: var(--light-purple-tint);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    margin-bottom: 14px;
-  }
   .result-kicker {
     font-size: 0.72rem;
     font-weight: 800;
@@ -469,7 +458,6 @@
     </section>
 
     <section class="card" id="screenResult" hidden>
-      <div class="result-badge" id="resultBadge"></div>
       <div class="result-kicker" id="resultKicker"></div>
       <h2 class="result-title display" id="resultTitle"></h2>
       <img class="result-image" id="resultImage" alt="" hidden>
@@ -1071,7 +1059,6 @@
     });
     var r = d.results[winner];
 
-    document.getElementById("resultBadge").textContent = r.emoji;
     document.getElementById("resultKicker").textContent = d.result.kicker;
     document.getElementById("resultTitle").textContent = r.title;
     var resultImage = document.getElementById("resultImage");
