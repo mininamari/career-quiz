@@ -481,14 +481,41 @@
 
   /* ---------------------------------------------------------------------
    * Region / signup-link config.
-   * One URL today; to localize later, add a key matching a LANG code below
-   * (e.g. es: "https://...") — REGION_LINKS.default is the fallback.
+   * Bitly links (title lm_career_quiz) to each region's registration page
+   * with utm_source=instagram&utm_medium=social&utm_campaign=lm_career_quiz.
+   * Keys match LANG codes below; REGION_LINKS.default (EN) is the fallback,
+   * which is also what zh uses. "es-latam" is not a quiz language: Spanish
+   * visitors whose browser time zone is in the Americas get it instead of es.
   * ------------------------------------------------------------------- */
   var REGION_LINKS = {
-    tr: "https://novakidschool.org/4x28iKq",
-    default: "https://www.novakidschool.com/"
+    tr: "https://novakidenglish.org/4A1aRh9",
+    ru: "https://novakidenglish.org/4zUoY7R",
+    fr: "https://novakidenglish.org/49COWlv",
+    cs: "https://novakidenglish.org/4fdiUjp",
+    de: "https://novakidenglish.org/4kL7G9t",
+    it: "https://novakidenglish.org/4tEllBB",
+    es: "https://novakidenglish.org/4jomxEl",
+    "es-latam": "https://novakidenglish.org/4zXmDZO",
+    ro: "https://novakidenglish.org/4A4czhZ",
+    pl: "https://novakidenglish.org/3VA6KKS",
+    ar: "https://novakidenglish.org/3Y4HT2s",
+    he: "https://novakidenglish.org/4zYpMbM",
+    ko: "https://novakidenglish.org/49x5QC8",
+    ja: "https://novakidenglish.org/4f6V20Y",
+    default: "https://novakidenglish.org/4ArqnnA"
   };
+  function isAmericasTimeZone() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      return tz.indexOf("America/") === 0;
+    } catch (e) {
+      return false;
+    }
+  }
   function linkFor(langCode) {
+    if (langCode === "es" && isAmericasTimeZone()) {
+      return REGION_LINKS["es-latam"];
+    }
     return REGION_LINKS[langCode] || REGION_LINKS.default;
   }
 
